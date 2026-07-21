@@ -113,8 +113,6 @@ validated dependency versions. Reusable library packages
 
 ## Build and test
 
-These are validation commands, not a claim that every suite currently passes.
-
 Mobile app:
 
 ```bash
@@ -146,8 +144,7 @@ dart run bin/director.dart serve --port 8080 \
 ```
 
 The director listens on `0.0.0.0`; run it only on a trusted private network
-behind a firewall, never expose it to the public internet, and configure every
-client with the same `HOME_PC_TOKEN`.
+behind a firewall and configure every client with the same `HOME_PC_TOKEN`.
 
 macOS BLE proxy:
 
