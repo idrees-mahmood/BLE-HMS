@@ -1,0 +1,251 @@
+/* harness/director/web/dashboard.css
+ *
+ * Dark mode by default. The palette mirrors the JetBrains / VS Code dark
+ * vibes the user already uses elsewhere — high-contrast text on a near-
+ * black surface, with accent colors held just bright enough to register
+ * on an OLED at 50% brightness in a lit room.
+ *
+ * If a light mode is ever wanted, layer it via `@media (prefers-color-
+ * scheme: light) { … }` overriding the variables below — don't fork the
+ * entire stylesheet.
+ */
+:root {
+  /* Surfaces (back-to-front) */
+  --bg-app: #0e0f12;
+  --bg-panel: #16181d;
+  --bg-panel-alt: #1c1f25;
+  --bg-hover: #21252c;
+
+  /* Borders */
+  --border-subtle: #262a31;
+  --border-card: #2a2f37;
+
+  /* Text */
+  --fg-strong: #e6e8ec;
+  --fg-default: #c5c8cf;
+  --fg-muted: #8a8f99;
+  --fg-faint: #6a6f78;
+
+  /* Accent palette */
+  --accent: #4f9dff;
+  --accent-hover: #69abff;
+  --ok: #67c39a;
+  --fail: #ff7a7a;
+  --warn: #e0b25b;
+
+  /* Tag tints (low-saturation, dark-mode safe) */
+  --tag-sim-bg: #1a2735;
+  --tag-sim-border: #2c4763;
+  --tag-phone-bg: #1c2a1f;
+  --tag-phone-border: #3a5b3f;
+  --tag-esp32-bg: #2b2218;
+  --tag-esp32-border: #5b4630;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-app);
+  color: var(--fg-default);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+}
+header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--fg-strong);
+}
+
+.status-connected { color: var(--ok); font-weight: 600; }
+.status-disconnected { color: var(--fail); font-weight: 600; }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem 2rem;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+}
+.panel h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  color: var(--fg-muted);
+}
+.panel-body { font-size: 0.875rem; }
+
+.site-card {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.site-card:last-child { border-bottom: none; }
+
+.scenario-row, .history-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.scenario-row:last-child, .history-row:last-child { border-bottom: none; }
+
+button {
+  background: var(--accent);
+  color: #0e0f12;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--accent-hover); }
+button:disabled {
+  background: var(--bg-hover);
+  color: var(--fg-faint);
+  cursor: not-allowed;
+}
+
+.bundle-link { color: var(--accent); text-decoration: none; }
+.bundle-link:hover { text-decoration: underline; }
+
+.assertion-pass { color: var(--ok); }
+.assertion-fail { color: var(--fail); }
+
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+.site-card-full {
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--fg-default);
+}
+.site-card-full h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.875rem;
+  color: var(--fg-strong);
+}
+.site-card-full div { margin: 0.125rem 0; }
+
+.badge-ok { color: var(--ok); font-weight: 500; }
+.badge-fail { color: var(--fail); font-weight: 500; }
+.badge-pending { color: var(--fg-muted); }
+
+/* Scenario card — expanded layout */
+.scenario-card {
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  background: var(--bg-panel-alt);
+  overflow: hidden;
+}
+.scenario-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+.scenario-header:hover {
+  background: var(--bg-hover);
+}
+.scenario-toggle {
+  font-size: 0.7rem;
+  transition: transform 0.15s;
+  color: var(--fg-muted);
+}
+.scenario-card.open .scenario-toggle {
+  transform: rotate(90deg);
+}
+.scenario-name {
+  font-weight: 600;
+  color: var(--fg-strong);
+  flex: 1;
+}
+
+.scenario-details {
+  display: none;
+  padding: 0 0.75rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--fg-default);
+}
+.scenario-card.open .scenario-details {
+  display: block;
+}
+.scenario-section {
+  margin-top: 0.4rem;
+}
+.scenario-section-title {
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fg-muted);
+  margin-bottom: 0.2rem;
+}
+
+.role-grid {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.role-tag {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-card);
+  color: var(--fg-default);
+}
+.role-tag-sim { border-color: var(--tag-sim-border); background: var(--tag-sim-bg); }
+.role-tag-phone { border-color: var(--tag-phone-border); background: var(--tag-phone-bg); }
+.role-tag-esp32 { border-color: var(--tag-esp32-border); background: var(--tag-esp32-bg); }
+
+.assertion-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--fg-default);
+}
+.assertion-list li {
+  padding: 0.1rem 0;
+  font-size: 0.75rem;
+}
+.assertion-list li::before {
+  content: "* ";
+  color: var(--ok);
+}
+.budget-row {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+
+.scenario-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+}

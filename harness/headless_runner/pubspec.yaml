@@ -1,0 +1,14 @@
+name: headless_runner
+description: Headless CLI site-runner for testing director ↔ site protocol without Flutter or BLE hardware.
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  harness_shared:
+    path: ../shared
+  web_socket_channel: ^3.0.0
+  args: ^2.4.0
+  http: ^1.0.0

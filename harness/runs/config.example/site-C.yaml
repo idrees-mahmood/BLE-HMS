@@ -1,0 +1,25 @@
+# harness/runs/config.example/site-C.yaml
+#
+# Template for the laptop deployed at site C. Copy this file to
+# `~/.fyp-harness/site.yaml` on that laptop, then edit the
+# placeholders for your environment. See `site-A.yaml` for a fully
+# annotated reference and `harness/runs/README.md` for the
+# field-deployment runbook.
+#
+# Required env vars on the laptop before launching site_runner:
+#   HOME_PC_TOKEN — bearer token from the home-PC director.
+#   ESP32_DEVICE_ID — BLE address of the ESP32 at site C.
+#
+# Site C only participates in the three-site-chain scenario
+# (`harness/scenarios/example/03-three-site-chain.dart`).
+
+site: C
+
+sim_slots: 1
+
+attached_phones:
+  # - device_id: phone-C1
+
+home_pc:
+  url: ws://home-pc.local:8080/ws
+  token: ${HOME_PC_TOKEN}

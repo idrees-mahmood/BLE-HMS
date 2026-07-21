@@ -1,0 +1,38 @@
+# harness/runs/config.example/site-A.yaml
+#
+# Template for the laptop deployed at site A. Copy this file to
+# `~/.fyp-harness/site.yaml` on that laptop, then edit the
+# placeholders for your environment. The schema is parsed by
+# `SiteConfig.parseYaml` in `harness/site_runner/lib/src/site_config.dart` —
+# keep in sync with that source if you add fields.
+#
+# Required env vars on the laptop before launching site_runner:
+#   HOME_PC_TOKEN — the bearer token the home-PC director was started
+#                   with (`director.dart serve --token $TOK`).
+#                   The interpolation below fails loudly if unset.
+
+# Site identifier. Used as the `site` column in every event row.
+# Convention: a single uppercase letter per site (A, B, C, ...).
+site: A
+
+# Number of in-process simulator slots this laptop can host. One sim
+# slot = one VirtualPhone bound to one MockBleAdapter into the local
+# ESP32 chain. For Phase 7 baseline + partition-heal scenarios on a
+# single laptop, 1 slot is enough.
+sim_slots: 1
+
+# Real phones tethered to this site, if any. Each entry is a map with
+# a `device_id` string that matches the value sync_engine uses for
+# the device's identity on the wire. Empty list is allowed.
+attached_phones:
+  # Example — uncomment and set if a phone will join this site:
+  # - device_id: phone-A1   # paste the real device_id from the app's debug HTTP
+
+# Connection details for the home-PC director.
+home_pc:
+  # WebSocket URL the site_runner connects to. Replace with the
+  # director's actual host:port. http(s):// is also accepted; the
+  # site_runner will upgrade to ws(s):// internally.
+  url: ws://home-pc.local:8080/ws
+  # Bearer token. Read from $HOME_PC_TOKEN — fail-loud if unset.
+  token: ${HOME_PC_TOKEN}

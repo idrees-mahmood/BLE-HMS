@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>HMS Director Dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>HMS Director Dashboard</h1>
+    <span id="ws-status" class="status-disconnected">Disconnected</span>
+  </header>
+
+  <main>
+    <section id="sites-panel" class="panel">
+      <h2>Sites</h2>
+      <div class="panel-body">No sites yet.</div>
+    </section>
+
+    <section id="scenarios-panel" class="panel">
+      <h2>Scenarios</h2>
+      <div class="panel-body">Loading…</div>
+    </section>
+
+    <section id="run-panel" class="panel">
+      <h2>Current Run</h2>
+      <div class="panel-body">No active run.</div>
+    </section>
+
+    <section id="history-panel" class="panel">
+      <h2>History</h2>
+      <div class="panel-body">No runs yet.</div>
+    </section>
+
+    <section id="inspector-panel" class="panel" style="grid-column: 1 / -1;">
+      <h2>Database Inspector</h2>
+      <div class="panel-body">No active run.</div>
+    </section>
+  </main>
+
+  <script src="/dashboard.js?v=6"></script>
+</body>
+</html>

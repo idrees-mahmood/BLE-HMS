@@ -1,0 +1,27 @@
+# harness/runs/config.example/site-B.yaml
+#
+# Template for the laptop deployed at site B. Copy this file to
+# `~/.fyp-harness/site.yaml` on that laptop, then edit the
+# placeholders for your environment. See `site-A.yaml` for a fully
+# annotated reference and `harness/runs/README.md` for the
+# field-deployment runbook.
+#
+# Required env vars on the laptop before launching site_runner:
+#   HOME_PC_TOKEN — bearer token from the home-PC director.
+#   ESP32_DEVICE_ID — BLE address (or platform-specific id) of the
+#                     ESP32 sitting at site B. Consumed by
+#                     `flutter run -d macos` via dart-define;
+#                     not parsed by `SiteConfig` itself.
+
+site: B
+
+# Two sim slots leaves room for a future "two virtual phones at one
+# site" scenario; trim to 1 if your laptop is RAM-bound.
+sim_slots: 1
+
+attached_phones:
+  # - device_id: phone-B1
+
+home_pc:
+  url: ws://home-pc.local:8080/ws
+  token: ${HOME_PC_TOKEN}

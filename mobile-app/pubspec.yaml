@@ -1,0 +1,64 @@
+name: hms_offline
+description: Offline-first hospital management system for humanitarian crisis zones
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Database
+  drift: ^2.14.0
+  sqlite3_flutter_libs: ^0.5.0
+  path_provider: ^2.1.0
+  path: ^1.8.3
+
+  # BLE Communication
+  flutter_reactive_ble: ^5.2.0
+  permission_handler: ^11.0.0
+  app_settings: ^5.1.1
+
+  # State Management
+  flutter_bloc: ^8.1.0
+  equatable: ^2.0.5
+
+  # Navigation
+  go_router: ^13.0.0
+
+  # Charts
+  fl_chart: ^0.68.0
+
+  # Theme persistence
+  shared_preferences: ^2.2.0
+
+  # Utilities
+  uuid: ^4.2.0
+  intl: ^0.18.0
+  crypto: ^3.0.0
+
+  # Test harness control plane (debug builds only)
+  shelf: ^1.4.0
+  http: ^1.1.0
+
+  # Operator action/query channel receiver — TestRoleRuntime implements
+  # the scenarios RoleRuntime interface against the same repositories the
+  # BLoCs use.
+  harness_scenarios:
+    path: ../harness/scenarios
+  harness_shared:
+    path: ../harness/shared
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.14.0
+  build_runner: ^2.4.0
+  mockito: ^5.4.0
+  bloc_test: ^9.1.0
+
+flutter:
+  uses-material-design: true

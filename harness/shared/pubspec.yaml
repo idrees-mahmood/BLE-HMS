@@ -1,0 +1,13 @@
+name: harness_shared
+description: Shared types between the test-harness director and site-runner.
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+
+dev_dependencies:
+  test: ^1.24.0
+  lints: ^4.0.0

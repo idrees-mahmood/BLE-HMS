@@ -1,0 +1,63 @@
+# OS / editor / build junk
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.log
+*.tmp
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+.mcp.json
+credentials.json
+secrets.yaml
+google-services.json
+GoogleService-Info.plist
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*.jks
+*.keystore
+
+# Local agent state and private working documents
+.claude/
+.claude-flow/
+.superpowers/
+.worktrees/
+AGENTS.md
+CLAUDE.md
+docs/superpowers/
+report/
+presentation/
+
+# Private launch configuration
+scripts/director-start.sh
+scripts/director-stop.sh
+
+# Build and package-manager output
+.dart_tool/
+build/
+**/failures/
+.pio/
+.build/
+.swiftpm/
+
+# Test harness packages
+harness/**/.dart_tool/
+harness/**/.packages
+harness/**/build/
+harness/**/pubspec.lock
+!harness/director/pubspec.lock
+!harness/headless_runner/pubspec.lock
+!harness/site_runner/pubspec.lock
+
+# Local event DBs (per-test SQLite) and buffered JSONL
+events/
+events_*.db
+*.jsonl.buf
+report-*.md
